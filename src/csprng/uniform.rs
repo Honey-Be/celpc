@@ -37,7 +37,7 @@ impl UniformSampler {
     pub fn new(params: &Parameters) -> UniformSampler {
         let mut seed = [0u8; 32];
 
-        let mut rng = StdRng::from_entropy();
+        let mut rng = StdRng::from_os_rng();
         rng.fill_bytes(&mut seed);
 
         UniformSampler::new_with_seed(params, &seed)
